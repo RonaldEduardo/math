@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f5ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Caderno · Matemática</title>
+<link rel="stylesheet" href="style.css">
+<script src="questions.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<nav id="nav" aria-label="Navegação principal">
+<button data-view="home"><span>⌂</span> Início</button>
+<button data-view="modules"><span>▤</span> Módulos</button>
+<button data-view="progress"><span>↗</span> Progresso</button>
+</nav>
+<input type="file" accept="application/json,.json" id="import" hidden>
+</body>
+</html>
