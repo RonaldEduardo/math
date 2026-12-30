@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 151" font-family="system-ui,sans-serif" font-size="12" fill="#303932">
+  <path fill="#fffdf7" d="M0 0h360v151H0z"/>
+  <g stroke="#ded9cc" fill="none">
+    <path d="M27 26h112M27 50h112M27 74h112M27 98h112M55 26v96M83 26v96M111 26v96M139 26v96"/>
+    <path d="M206 26h112M206 38h112M206 50h112M206 62h112M206 74h112M206 86h112M206 98h112M206 110h112M234 26v96M262 26v96M290 26v96M318 26v96"/>
+  </g>
+  <path d="M27 22v100h117m62-100v100h117" stroke="#343b36" fill="none"/>
+  <path d="M27 122 139 26M206 122 234 98 262 50 290 62 318 26" fill="none" stroke="#256653" stroke-width="2.4"/>
+  <g fill="#256653">
+    <circle cx="206" cy="122" r="2.5"/><circle cx="234" cy="98" r="2.5"/><circle cx="262" cy="50" r="2.5"/><circle cx="290" cy="62" r="2.5"/><circle cx="318" cy="26" r="2.5"/>
+  </g>
+  <g text-anchor="middle">
+    <text y="138"><tspan x="27">0</tspan><tspan x="55">1</tspan><tspan x="83">2</tspan><tspan x="111">3</tspan><tspan x="139">4</tspan><tspan x="156">A</tspan></text>
+    <text y="138"><tspan x="206">0</tspan><tspan x="234">1</tspan><tspan x="262">2</tspan><tspan x="290">3</tspan><tspan x="318">4</tspan><tspan x="335">B</tspan></text>
+    <text x="27" y="15">B</text><text x="206" y="15">C</text>
+  </g>
+  <text x="15" y="30">4</text><text x="15" y="54">3</text><text x="15" y="78">2</text><text x="15" y="102">1</text>
+  <text x="194" y="30">8</text><text x="194" y="54">6</text><text x="194" y="78">4</text><text x="194" y="102">2</text>
+</svg>

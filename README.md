@@ -4,13 +4,13 @@ Aplicação web offline, criada para praticar matemática em sessões breves. Se
 
 ## Conteúdo
 
-132 questões autorais fixas: 12 por módulo da ementa MAT-02, 4 por dificuldade, com alternativas A–D embaralhadas. Os formatos usam situações contextualizadas, exercícios matemáticos e temas derivados da Lista Sniper. Não reproduzem questões oficiais do ENEM.
+168 questões autorais em 11 módulos, com quatro ou cinco alternativas embaralhadas. As 132 questões originais seguem a ementa MAT-02. As 36 novas são situações-problema e exercícios baseados em itens do ENEM (24), da Unicamp (9) e da Fuvest (3). A referência ao caderno oficial aparece após responder. As resoluções são exibidas apenas em tentativas erradas.
 
 ## Execução
 
 Abra index.html para testar localmente. Para testar o Service Worker, sirva os arquivos por HTTPS ou localhost. O modo offline exige que a primeira visita carregue e instale todos os recursos.
 
-`node test.cjs` executa os testes estruturais, de seleção, revisão, XP e backup. As respostas foram elaboradas juntamente com os enunciados; esses testes não equivalem a uma revisão matemática independente de todos os gabaritos.
+`node test.cjs` verifica a estrutura do banco, as resoluções, as referências e a compatibilidade das sessões, da revisão, do XP e dos backups. Esses testes não equivalem a uma revisão matemática independente de todos os gabaritos.
 
 ## GitHub Pages
 

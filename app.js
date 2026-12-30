@@ -3,6 +3,7 @@ const modules=["Fundamentos numéricos","Álgebra e modelagem","Geometria","Fun�
 const levels=["Rápido","Intermediário","Desafiador"], intervals=[1,3,7,14,30], storeKey="caderno-mat-v1";
 const bank=globalThis.QUESTIONS;
 const byId=new Map(bank.map(q=>[q.id,q]));
+const moduleSizes=modules.map((_,i)=>bank.filter(q=>q.module===i+1).length);
 const empty=()=>({version:1,history:[],goal:5});
 const day=(time=Date.now())=>{const d=new Date(time);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -49,11 +50,40 @@ function home(){const x=xp(state),today=state.history.filter(r=>day(r.at)===day(
  app.append(text("h2","Exercício avulso","section"),el("div",{class:"stack"},levels.map((l,i)=>btn(["↗  ","≈  ","✳  "][i]+l+"  ·  "+["1–2 min","3–5 min","5–15 min"][i],()=>start({level:i+1}),["green","yellow","red"][i]))));
  app.append(text("h2","Sessões intercaladas","section"),el("div",{class:"split"},[10,20,30].map((n,i)=>el("button",{onclick:()=>start({count:n}),class:["green","yellow","blue"][i]},[text("strong",n),text("span",["Rápida","Padrão","Intensiva"][i])]))));
  const due=select(state,{mode:"review",count:bank.length}).length;app.append(card(row(text("h3","Revisão inteligente"),text("span",due+" pendentes","tag")),text("p",due?"Retome os conhecimentos no momento certo.":"Nada vencido por enquanto.","muted"),btn("Revisar",()=>start({mode:"review",count:10}),"full subtle")));
- app.append(btn("Explorar todos os módulos →",()=>show("modules"),"full subtle"),text("p",bank.length+" questões autorais • 11 módulos","footer-note"));
+ app.append(btn("Explorar todos os módulos →",()=>show("modules"),"full subtle"),text("p",bank.length+" questões • "+modules.length+" módulos","footer-note"));
 }
-function moduleList(){app.append(...title("Seu caderno","Todos os módulos estão disponíveis."));for(let i=0;i<modules.length;i++){const n=i+1,s=stats(state,n);app.append(el("button",{class:"module",onclick:()=>{filter=n;view="module";render();window.scrollTo(0,0)}},[el("div",{},[text("small","M"+String(n).padStart(2,"0")+(n===2?" · RECOMENDADO":n>=8?" · UNIVERSITÁRIO":"")),text("strong",modules[i]),text("small",s.unique+"/12 questões vistas")]),text("span","→")]))}}
-function modulePage(){const s=stats(state,filter);app.append(btn("← Módulos",()=>show("modules"),"back"),text("p","M"+String(filter).padStart(2,"0"),"muted"),text("h1",modules[filter-1]),card(row(stat(s.total,"Respondidas"),stat(s.right,"Acertos"),stat(s.unique+"/12","Questões vistas"))));app.append(text("h2","Avulso","section"),el("div",{class:"stack"},levels.map((l,i)=>btn(l,()=>start({level:i+1,mod:filter}),["green","yellow","red"][i]))),text("h2","Treino intercalado","section"),btn("10 questões deste módulo",()=>start({mod:filter,count:10}),"full primary"),text("p","Para sessões de 20 ou 30 questões, use o modo geral.","muted"))}
-function quiz(){const q=session.qs[session.index],i=session.index;app.append(row(btn("← Sair",back,"back"),text("span",(i+1)+" / "+session.qs.length,"tag")),bar((i+1)/session.qs.length*100),text("p",modules[q.module-1]+" · "+levels[q.level-1],"muted"),card(text("p",q.question,"question")));const answers=el("div",{class:"stack"});session.options.forEach((value,j)=>{let cls="answer";if(session.chosen!==null){if(value===q.answer)cls+=" correct";else if(j===session.chosen)cls+=" incorrect"}const b=el("button",{class:cls,onclick:()=>answer(j),type:"button"},[text("span","ABCD"[j],"letter"),text("span",value)]);if(session.chosen!==null)b.disabled=true;answers.append(b)});app.append(answers);if(session.chosen!==null){const good=session.options[session.chosen]===q.answer;app.append(text("div",good?"✓ Acertou! +"+(5+q.level*5)+" XP":"✗ Alternativa correta: "+q.answer+" · +2 XP","feedback "+(good?"green":"red")),btn(i===session.qs.length-1?"Concluir":"Próxima questão →",next,"full primary"))}}
+function moduleList(){app.append(...title("Seu caderno","Todos os módulos estão disponíveis."));for(let i=0;i<modules.length;i++){const n=i+1,s=stats(state,n);app.append(el("button",{class:"module",onclick:()=>{filter=n;view="module";render();window.scrollTo(0,0)}},[el("div",{},[text("small","M"+String(n).padStart(2,"0")+(n===2?" · RECOMENDADO":n>=8?" · UNIVERSITÁRIO":"")),text("strong",modules[i]),text("small",s.unique+"/"+moduleSizes[i]+" questões vistas")]),text("span","→")]))}}
+function modulePage(){const s=stats(state,filter);app.append(btn("← Módulos",()=>show("modules"),"back"),text("p","M"+String(filter).padStart(2,"0"),"muted"),text("h1",modules[filter-1]),card(row(stat(s.total,"Respondidas"),stat(s.right,"Acertos"),stat(s.unique+"/"+moduleSizes[filter-1],"Questões vistas"))));app.append(text("h2","Avulso","section"),el("div",{class:"stack"},levels.map((l,i)=>btn(l,()=>start({level:i+1,mod:filter}),["green","yellow","red"][i]))),text("h2","Treino intercalado","section"),btn("10 questões deste módulo",()=>start({mod:filter,count:10}),"full primary"),text("p","Para sessões de 20 ou 30 questões, use o modo geral.","muted"))}
+function questionTable({caption,headers,rows}){
+ const head=el("tr",{},headers.map(label=>el("th",{scope:"col",text:label})));
+ const body=rows.map(cells=>el("tr",{},cells.map((cell,i)=>i===0?el("th",{scope:"row",text:cell}):text("td",cell))));
+ return el("table",{class:"question-table"},[text("caption",caption),el("thead",{},[head]),el("tbody",{},body)]);
+}
+function quiz(){
+ const q=session.qs[session.index],i=session.index;
+ const prompt=card(text("p",q.question,"question"));
+ if(q.table)prompt.append(questionTable(q.table));
+ if(q.figure)prompt.append(el("img",{class:"question-figure",src:q.figure.src,alt:q.figure.alt}));
+ app.append(row(btn("← Sair",back,"back"),text("span",(i+1)+" / "+session.qs.length,"tag")),bar((i+1)/session.qs.length*100),text("p",modules[q.module-1]+" · "+levels[q.level-1],"muted"),prompt);
+ const answers=el("div",{class:"stack"});
+ session.options.forEach((value,j)=>{
+  let cls="answer";
+  if(session.chosen!==null){if(value===q.answer)cls+=" correct";else if(j===session.chosen)cls+=" incorrect"}
+  const b=el("button",{class:cls,onclick:()=>answer(j),type:"button"},[text("span","ABCDE"[j],"letter"),text("span",value)]);
+  b.disabled=session.chosen!==null;
+  answers.append(b);
+ });
+ app.append(answers);
+ if(session.chosen===null)return;
+ const good=session.options[session.chosen]===q.answer;
+ app.append(text("div",good?"✓ Acertou! +"+(5+q.level*5)+" XP":"✗ Alternativa correta: "+q.answer+" · +2 XP","feedback "+(good?"green":"red")));
+ if(!good)app.append(card(text("h3","Como resolver"),el("ol",{class:"solution-steps"},q.solution.map(step=>text("li",step)))));
+ if(q.source){
+  const {exam,year,stage,book,number,url}=q.source;
+  app.append(el("p",{class:"muted"},["Questão autoral baseada em ",el("a",{href:url,target:"_blank",rel:"noopener noreferrer",text:`${exam} ${year} · ${stage} · ${book} · questão ${number} (prova oficial)`})]));
+ }
+ app.append(btn(i===session.qs.length-1?"Concluir":"Próxima questão →",next,"full primary"));
+}
 function result(){app.append(...title("Feito!","Mais um treino para a cabeça."),card(row(stat(session.right+"/"+session.qs.length,"Acertos"),stat(Math.round(session.right/session.qs.length*100)+"%","Desempenho"),stat("+"+session.results.reduce((a,r)=>a+(r.correct?5+5*r.q.level:2),0),"XP")),bar(session.right/session.qs.length*100)),btn("Voltar ao início",()=>show("home"),"full primary"),btn("Ver progresso",()=>show("progress"),"full subtle"))}
 function progress(){const s=stats(state),x=xp(state),st=streak(state);app.append(...title("Seu progresso","Acertos não equivalem a domínio consolidado."),card(row(text("h2","Nível "+(Math.floor(x/100)+1)),text("span",x+" XP","tag")),bar(x%100),text("small",(100-x%100)+" XP para o próximo nível"),row(stat(s.total,"Respostas"),stat(s.total?Math.round(100*s.right/s.total)+"%":"—","Acertos"),stat(st+" dias","Sequência"))));
  const achievements=[[s.total>=1,"✦ Primeira questão"],[s.total>=10,"✦ Dez tentativas"],[s.right>=25,"✦ 25 acertos"],[s.unique>=50,"✦ Explorador"],[st>=3,"✦ Três dias"],[state.history.some(r=>r.correct&&byId.get(r.id).level===3),"✦ Desafio vencido"]];
